@@ -1,0 +1,130 @@
+package Logsmith::Colours;
+
+use strict;
+use warnings;
+
+use Exporter 'import';
+
+our @EXPORT_OK = qw(
+    BLACK RED GREEN YELLOW BLUE MAGENTA CYAN WHITE
+    BOLD UNDERLINE REVERSED
+    BLACK_BOLD RED_BOLD GREEN_BOLD YELLOW_BOLD
+    BLUE_BOLD MAGENTA_BOLD CYAN_BOLD WHITE_BOLD
+    BLACK_UNDERLINE RED_UNDERLINE GREEN_UNDERLINE YELLOW_UNDERLINE
+    BLUE_UNDERLINE MAGENTA_UNDERLINE CYAN_UNDERLINE WHITE_UNDERLINE
+    BLACK_BACKGROUND RED_BACKGROUND GREEN_BACKGROUND YELLOW_BACKGROUND
+    BLUE_BACKGROUND MAGENTA_BACKGROUND CYAN_BACKGROUND WHITE_BACKGROUND
+    BLACK_BACKGROUND_BRIGHT RED_BACKGROUND_BRIGHT
+    GREEN_BACKGROUND_BRIGHT YELLOW_BACKGROUND_BRIGHT
+    BLUE_BACKGROUND_BRIGHT MAGENTA_BACKGROUND_BRIGHT
+    CYAN_BACKGROUND_BRIGHT WHITE_BACKGROUND_BRIGHT
+    BLACK_BRIGHT RED_BRIGHT GREEN_BRIGHT YELLOW_BRIGHT
+    BLUE_BRIGHT MAGENTA_BRIGHT CYAN_BRIGHT WHITE_BRIGHT
+    BLACK_BOLD_BRIGHT RED_BOLD_BRIGHT GREEN_BOLD_BRIGHT
+    YELLOW_BOLD_BRIGHT BLUE_BOLD_BRIGHT MAGENTA_BOLD_BRIGHT
+    CYAN_BOLD_BRIGHT WHITE_BOLD_BRIGHT
+    RESET COLOR_RESET
+);
+
+our %EXPORT_TAGS = (
+    all => \@EXPORT_OK,
+);
+
+# Colour text
+use constant {
+    BLACK   => "\033[0;30m",
+    RED     => "\033[0;31m",
+    GREEN   => "\033[0;32m",
+    YELLOW  => "\033[0;33m",
+    BLUE    => "\033[0;34m",
+    MAGENTA => "\033[0;35m",
+    CYAN    => "\033[0;36m",
+    WHITE   => "\033[0;37m",
+};
+
+# Decorations
+use constant {
+    BOLD      => "\033[1m",
+    UNDERLINE => "\033[4m",
+    REVERSED  => "\033[7m",
+};
+
+# Bold Colour text
+use constant {
+    BLACK_BOLD   => "\033[1;30m",
+    RED_BOLD     => "\033[1;31m",
+    GREEN_BOLD   => "\033[1;32m",
+    YELLOW_BOLD  => "\033[1;33m",
+    BLUE_BOLD    => "\033[1;34m",
+    MAGENTA_BOLD => "\033[1;35m",
+    CYAN_BOLD    => "\033[1;36m",
+    WHITE_BOLD   => "\033[1;37m",
+};
+
+# Colour underline text
+use constant {
+    BLACK_UNDERLINE   => "\033[4;30m",
+    RED_UNDERLINE     => "\033[4;31m",
+    GREEN_UNDERLINE   => "\033[4;32m",
+    YELLOW_UNDERLINE  => "\033[4;33m",
+    BLUE_UNDERLINE    => "\033[4;34m",
+    MAGENTA_UNDERLINE => "\033[4;35m",
+    CYAN_UNDERLINE    => "\033[4;36m",
+    WHITE_UNDERLINE   => "\033[4;37m",
+};
+
+# Colour background
+use constant {
+    BLACK_BACKGROUND   => "\033[40m",
+    RED_BACKGROUND     => "\033[30;41m",
+    GREEN_BACKGROUND   => "\033[30;42m",
+    YELLOW_BACKGROUND  => "\033[30;43m",
+    BLUE_BACKGROUND    => "\033[30;44m",
+    MAGENTA_BACKGROUND => "\033[30;45m",
+    CYAN_BACKGROUND    => "\033[30;46m",
+    WHITE_BACKGROUND   => "\033[30;47m",
+};
+
+# Colour bright background
+use constant {
+    BLACK_BACKGROUND_BRIGHT   => "\033[0;100m",
+    RED_BACKGROUND_BRIGHT     => "\033[30;101m",
+    GREEN_BACKGROUND_BRIGHT   => "\033[30;102m",
+    YELLOW_BACKGROUND_BRIGHT  => "\033[30;103m",
+    BLUE_BACKGROUND_BRIGHT    => "\033[30;104m",
+    MAGENTA_BACKGROUND_BRIGHT => "\033[30;105m",
+    CYAN_BACKGROUND_BRIGHT    => "\033[30;106m",
+    WHITE_BACKGROUND_BRIGHT   => "\033[30;107m",
+};
+
+# Colour bright text
+use constant {
+    BLACK_BRIGHT   => "\033[0;90m",
+    RED_BRIGHT     => "\033[0;91m",
+    GREEN_BRIGHT   => "\033[0;92m",
+    YELLOW_BRIGHT  => "\033[0;93m",
+    BLUE_BRIGHT    => "\033[0;94m",
+    MAGENTA_BRIGHT => "\033[0;95m",
+    CYAN_BRIGHT    => "\033[0;96m",
+    WHITE_BRIGHT   => "\033[0;97m",
+};
+
+# Colour bold bright text
+use constant {
+    BLACK_BOLD_BRIGHT   => "\033[1;90m",
+    RED_BOLD_BRIGHT     => "\033[1;91m",
+    GREEN_BOLD_BRIGHT   => "\033[1;92m",
+    YELLOW_BOLD_BRIGHT  => "\033[1;93m",
+    BLUE_BOLD_BRIGHT    => "\033[1;94m",
+    MAGENTA_BOLD_BRIGHT => "\033[1;95m",
+    CYAN_BOLD_BRIGHT    => "\033[1;96m",
+    WHITE_BOLD_BRIGHT   => "\033[1;97m",
+};
+
+# Reset
+use constant {
+    RESET       => "\033[0m",
+    COLOR_RESET => "\033[0m",
+};
+
+1;

@@ -6,24 +6,38 @@ use warnings;
 use FindBin;
 use lib "$FindBin::Bin/../lib";
 
-# Load application components. Their responsibilities are implemented
-# incrementally; this entry point will eventually orchestrate the workflow.
 use Logsmith::CLI;
-use Logsmith::Parser;
-use Logsmith::Normalizer;
-use Logsmith::Event;
-use Logsmith::Analyzer;
-use Logsmith::Timeline;
-use Logsmith::Reporter;
-
-exit main();
 
 sub main {
-    print "Logsmith - Log Intelligence Tool\n";
-    print "=================================\n";
-    print "Application scaffold loaded successfully.\n";
-    print "The processing pipeline has not been implemented yet.\n";
+
+    my $result = Logsmith::CLI->parse_args(\@ARGV);
+
+    unless ($result->{success}) {
+        Logsmith::CLI::print_error($result->{error});
+        return 2;
+    }
+
+    if ($result->{help}) {
+        Logsmith::CLI::print_help();
+        return 0;
+    }
+
+    if ($result->{version}) {
+        Logsmith::CLI::print_version();
+        return 0;
+    }
+
+    my $config = $result->{config};
+
+    print "\nLogsmith configuration:\n";
+    print "Input files: ", scalar @{ $config->{input} }, "\n";
+    print "Output format: ", $config->{format}, "\n";
+    print "Output destination: ",
+        ($config->{output} // 'STDOUT'), "\n";
+
+    # Future processing pipeline goes here.
 
     return 0;
 }
 
+exit main();
