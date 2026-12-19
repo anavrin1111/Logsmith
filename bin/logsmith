@@ -1,0 +1,29 @@
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use FindBin;
+use lib "$FindBin::Bin/../lib";
+
+# Load application components. Their responsibilities are implemented
+# incrementally; this entry point will eventually orchestrate the workflow.
+use Logsmith::CLI;
+use Logsmith::Parser;
+use Logsmith::Normalizer;
+use Logsmith::Event;
+use Logsmith::Analyzer;
+use Logsmith::Timeline;
+use Logsmith::Reporter;
+
+exit main();
+
+sub main {
+    print "Logsmith - Log Intelligence Tool\n";
+    print "=================================\n";
+    print "Application scaffold loaded successfully.\n";
+    print "The processing pipeline has not been implemented yet.\n";
+
+    return 0;
+}
+
